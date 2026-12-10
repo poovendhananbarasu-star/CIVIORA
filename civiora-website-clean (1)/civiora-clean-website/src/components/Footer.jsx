@@ -55,16 +55,15 @@ const SOCIAL_LINKS = [
 
 const FOOTER_COLUMN_1 = [
   { label: 'Home', to: '/' },
-  { label: 'Who We Work With', to: '/who-we-are' },
+  { label: 'Who We Work With', to: '/about#who-we-work-with' },
   { label: 'Institutional Pathways', to: '/pathways' },
-  { label: 'Why Civiora', to: '/why-civiora' },
-  { label: 'The Civiora Ecosystem', to: '/ecosystem' },
-  { label: 'Academic & Specialist Partners', to: '/network' },
+  { label: 'Why Civiora', to: '/about#why-civiora' },
+  { label: 'The Civiora Ecosystem', to: '/about#partnership-ecosystem' },
 ];
 
 const FOOTER_COLUMN_2 = [
   { label: 'About Civiora', to: '/about' },
-  { label: 'How We Work', to: '/how-it-works' },
+  { label: 'How We Work', to: '/about#how-we-work' },
   { label: 'Training & Development', to: '/training-development' },
   { label: 'Blog & Regulatory Insights', to: '/blog' },
   { label: 'Founder & Leadership', to: '/founder' },

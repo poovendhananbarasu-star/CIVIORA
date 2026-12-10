@@ -38,7 +38,7 @@ test.describe('Civiora Website - Core Functionality & Smoke Tests', () => {
     const routes = [
       '/',
       '/about',
-      '/ecosystem',
+      '/our-product-and-services',
       '/training-development',
       '/blog',
       '/founder',
@@ -100,16 +100,16 @@ test.describe('Civiora Website - Core Functionality & Smoke Tests', () => {
   test('Internal Linking Architecture & Navigation Integrity', async ({ page }) => {
     await page.goto('/');
 
-    // Check Footer contains newly enriched links
+    // Check Footer contains consolidated About links and excludes retired /network module
     const footer = page.locator('footer');
-    await expect(footer.locator('a[href="/ecosystem"]').first()).toBeAttached();
-    await expect(footer.locator('a[href="/network"]').first()).toBeAttached();
+    await expect(footer.locator('a[href="/about#partnership-ecosystem"]').first()).toBeAttached();
+    await expect(footer.locator('a[href="/network"]')).toHaveCount(0);
     await expect(footer.locator('a[href="/institutional-partnership"]').first()).toBeAttached();
 
     // Check Training & Development page contains cross-linking strip
     await page.goto('/training-development');
-    await expect(page.locator('main a[href="/how-it-works"]').first()).toBeAttached();
-    await expect(page.locator('main a[href="/ecosystem"]').first()).toBeAttached();
+    await expect(page.locator('main a[href="/about#how-we-work"]').first()).toBeAttached();
+    await expect(page.locator('main a[href="/about#partnership-ecosystem"]').first()).toBeAttached();
     await expect(page.locator('main a[href="/founder"]').first()).toBeAttached();
 
     // Check Legal page contains breadcrumb back to Home
@@ -298,8 +298,8 @@ test.describe('Civiora Website - Core Functionality & Smoke Tests', () => {
   test('SSG: Pre-rendered HTML returns unique title, self-referencing canonical, schema, and H1 per route', async ({ request }) => {
     const routesToCheck = [
       { path: '/about', expectedTitle: 'About Civiora', expectedCanonical: 'https://civiora.co.in/about', expectedSchemaType: 'AboutPage' },
+      { path: '/our-product-and-services', expectedTitle: 'Our product and services', expectedCanonical: 'https://civiora.co.in/our-product-and-services', expectedSchemaType: 'WebPage' },
       { path: '/pathways', expectedTitle: 'School, College & University Partnerships', expectedCanonical: 'https://civiora.co.in/pathways', expectedSchemaType: 'Service' },
-      { path: '/how-it-works', expectedTitle: 'How Civiora Works', expectedCanonical: 'https://civiora.co.in/how-it-works', expectedSchemaType: 'HowTo' },
       { path: '/blog/cbse-career-counsellor-rules-2026', expectedTitle: 'CBSE', expectedCanonical: 'https://civiora.co.in/blog/cbse-career-counsellor-rules-2026', expectedSchemaType: 'BlogPosting' },
     ];
 

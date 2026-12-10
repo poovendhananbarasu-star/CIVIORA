@@ -256,7 +256,7 @@ export default function HomePage() {
 
           <div className="mt-12 text-center">
             <Link
-              to="/how-it-works"
+              to="/about#how-we-work"
               className="btn-ghost group inline-flex items-center gap-2"
             >
               <Workflow size={16} className="text-gold-400" />
@@ -322,7 +322,7 @@ export default function HomePage() {
                 </div>
                 <div className="mt-6 pt-4 border-t border-navy-100/70">
                   <Link
-                    to="/how-it-works"
+                    to="/about#how-we-work"
                     className="inline-flex items-center gap-2 text-sm font-semibold text-navy-900 hover:text-gold-700 transition-colors group"
                   >
                     <span>View Delivery Method</span>
@@ -347,7 +347,7 @@ export default function HomePage() {
                 </div>
                 <div className="mt-6 pt-4 border-t border-navy-100/70">
                   <Link
-                    to="/ecosystem"
+                    to="/about#partnership-ecosystem"
                     className="inline-flex items-center gap-2 text-sm font-semibold text-navy-900 hover:text-gold-700 transition-colors group"
                   >
                     <span>Explore Ecosystem</span>

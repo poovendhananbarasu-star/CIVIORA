@@ -4,20 +4,35 @@ import { trackMetaPageView } from '../utils/metaPixel';
 import { hasConsent } from '../utils/cookieConsent';
 
 export default function ScrollToTop() {
-  const { pathname, search } = useLocation();
+  const { pathname, search, hash } = useLocation();
   const isFirstRender = useRef(true);
 
   useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: 'instant'
-    });
+    let timer;
+
+    if (hash) {
+      const targetId = hash.slice(1);
+      const scrollToTarget = (attempts = 0) => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (attempts < 10) {
+          timer = setTimeout(() => scrollToTarget(attempts + 1), 60);
+        }
+      };
+      requestAnimationFrame(() => scrollToTarget(0));
+    } else {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: 'instant'
+      });
+    }
 
     // Do not queue or push page_view events on initial render (current page is handled upon consent)
     if (isFirstRender.current) {
       isFirstRender.current = false;
-      return;
+      return () => clearTimeout(timer);
     }
 
     // Only push dataLayer page_view and Meta PageView on later route navigations if analytics consent is granted
@@ -34,7 +49,9 @@ export default function ScrollToTop() {
       // Track SPA PageView in Meta Pixel strictly after marketing consent
       trackMetaPageView();
     }
-  }, [pathname, search]);
+
+    return () => clearTimeout(timer);
+  }, [pathname, search, hash]);
 
   return null;
 }

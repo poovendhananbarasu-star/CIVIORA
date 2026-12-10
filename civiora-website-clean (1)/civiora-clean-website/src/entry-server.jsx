@@ -31,12 +31,8 @@ export function getPrerenderRoutes() {
   const staticRoutes = [
     '/',
     '/about',
-    '/who-we-are',
-    '/ecosystem',
+    '/our-product-and-services',
     '/pathways',
-    '/how-it-works',
-    '/why-civiora',
-    '/network',
     '/founder',
     '/contact',
     '/institutional-partnership',

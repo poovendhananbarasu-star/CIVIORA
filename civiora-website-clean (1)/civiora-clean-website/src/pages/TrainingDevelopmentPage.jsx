@@ -1473,7 +1473,7 @@ export default function TrainingDevelopmentPage() {
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs sm:text-sm">
               <Link
-                to="/how-it-works"
+                to="/about#how-we-work"
                 className="btn-secondary py-2.5 px-5 inline-flex items-center gap-2 group"
               >
                 <Workflow size={15} className="text-gold-600" />
@@ -1481,7 +1481,7 @@ export default function TrainingDevelopmentPage() {
                 <ArrowRight size={14} className="text-gold-600 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
-                to="/ecosystem"
+                to="/about#partnership-ecosystem"
                 className="btn-secondary py-2.5 px-5 inline-flex items-center gap-2 group"
               >
                 <Layers size={15} className="text-gold-600" />

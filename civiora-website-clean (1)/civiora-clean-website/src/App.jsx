@@ -10,14 +10,10 @@ import whatsappIcon from './assets/whatsapp.png';
 // Eagerly loaded primary routes: eliminates lazy-chunk roundtrips & layout shifts (CLS) on direct visits
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
-import EcosystemPage from './pages/EcosystemPage';
 import PathwaysPage from './pages/PathwaysPage';
-import HowItWorksPage from './pages/HowItWorksPage';
-import WhyCivioraPage from './pages/WhyCivioraPage';
-import NetworkPage from './pages/NetworkPage';
 import FounderPage from './pages/FounderPage';
 import ContactPage from './pages/ContactPage';
-import WhoWeArePage from './pages/WhoWeArePage';
+import OurProductAndServicesPage from './pages/OurProductAndServicesPage';
 
 // Code-split heavy & secondary routes to eliminate main-thread blocking (TBT) on core pages
 const SinglePreviewPage = lazy(() => import('./pages/SinglePreviewPage'));
@@ -73,12 +69,13 @@ export function AppLayout({ mobileMenuOpen, setMobileMenuOpen, ssrPages }) {
             <Route path="/" element={<HomePage />} />
             <Route path="/home" element={<Navigate to="/" replace />} />
             <Route path="/about" element={<AboutPage />} />
-            <Route path="/who-we-are" element={<WhoWeArePage />} />
-            <Route path="/ecosystem" element={<EcosystemPage />} />
+            <Route path="/our-product-and-services" element={<OurProductAndServicesPage />} />
+            <Route path="/who-we-are" element={<Navigate to="/about#who-we-work-with" replace />} />
+            <Route path="/ecosystem" element={<Navigate to="/about#partnership-ecosystem" replace />} />
             <Route path="/pathways" element={<PathwaysPage />} />
-            <Route path="/how-it-works" element={<HowItWorksPage />} />
-            <Route path="/why-civiora" element={<WhyCivioraPage />} />
-            <Route path="/network" element={<NetworkPage />} />
+            <Route path="/how-it-works" element={<Navigate to="/about#how-we-work" replace />} />
+            <Route path="/why-civiora" element={<Navigate to="/about#why-civiora" replace />} />
+            <Route path="/network" element={<Navigate to="/about#partnership-ecosystem" replace />} />
             <Route path="/founder" element={<FounderPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/landing" element={<Navigate to="/institutional-partnership" replace />} />

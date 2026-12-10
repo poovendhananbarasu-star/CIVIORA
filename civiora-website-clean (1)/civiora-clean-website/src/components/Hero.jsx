@@ -88,7 +88,7 @@ export default function Hero() {
           </Link>
 
           <Link
-            to="/how-it-works"
+            to="/about#how-we-work"
             className="btn-ghost w-full sm:w-auto text-center justify-center group"
           >
             <Compass size={16} className="text-gold-400 shrink-0" />

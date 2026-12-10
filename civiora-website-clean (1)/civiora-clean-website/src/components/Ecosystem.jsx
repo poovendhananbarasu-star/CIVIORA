@@ -271,13 +271,7 @@ export default function Ecosystem() {
                 <ArrowRight size={16} />
               </Link>
               <Link
-                to="/network"
-                className="btn-ghost text-navy-900 border border-navy-200 hover:border-gold-500 w-full sm:w-auto text-center justify-center"
-              >
-                <span>Academic &amp; Specialist Partners</span>
-              </Link>
-              <Link
-                to="/how-it-works"
+                to="/about#how-we-work"
                 className="btn-ghost text-navy-900 border border-navy-200 hover:border-gold-500 w-full sm:w-auto text-center justify-center"
               >
                 <span>How We Work</span>
